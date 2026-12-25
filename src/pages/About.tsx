@@ -164,12 +164,11 @@ const About = () => {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              "Free and professional CV reviews with actionable feedback",
-              "AI CV Revamps to tailor your CV to specific roles",
-              "Interview Preparation Sessions & Guides",
-              "ShowIntro Bio Builder for LinkedIn & Instagram",
-              "Career Portfolios to showcase your achievements",
-              "Work Experience & Career Accelerator Programmes"
+              "One to one career consultations, free for the first 30 minutes",
+              "CV revamps that read easily and still sound like you",
+              "Virtual work experience with a certificate and reference",
+              "Personalised job search support, tailored to what you need",
+              "Website building from £199",
             ].map((service, index) => (
               <div key={index} className="flex items-start gap-3 p-4 rounded-lg hover:bg-muted/50 transition-colors">
                 <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
@@ -190,12 +189,12 @@ const About = () => {
             Join hundreds of professionals who've successfully landed their dream jobs with LA121 Consultants.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/#booking">
+            <Link to="/book-call">
               <Button size="lg" className="px-8">
                 Book Free Consultation
               </Button>
             </Link>
-            <Link to="/#contact">
+            <Link to="/sign-up">
               <Button size="lg" variant="outline" className="px-8">
                 Get In Touch
               </Button>

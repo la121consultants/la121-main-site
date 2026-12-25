@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/order-service", "destination": "/sign-up", "permanent": false },
+    { "source": "/website-building-services", "destination": "/websites", "permanent": false }
+  ],
+  "rewrites": [{ "source": "/((?!assets/|videos/|logos/).*)", "destination": "/app.html" }]
+}
