@@ -2,22 +2,11 @@ import { Link } from "react-router-dom";
 import { Page } from "@/site/Page";
 import { CALENDLY, LAB } from "@/site/links";
 import ai from "@/site/img/ebooks/ai.jpg";
-import international from "@/site/img/ebooks/international.jpg";
 import networking from "@/site/img/ebooks/networking.jpg";
 import returning from "@/site/img/ebooks/returning.jpg";
 import sideHustle from "@/site/img/ebooks/side-hustle.jpg";
 
-const FREE_GUIDE = "https://drive.google.com/file/d/1bdi2Iw6LJ4pi1v-gQZtQ0JwVoGws3V3m/view";
-
 const ebooks = [
-  {
-    need: "I’m an international student",
-    title: "From Degree to Career",
-    cover: international,
-    text: "Ten ways to land a job in the UK after your degree, from a UK-style CV to finding employers who can sponsor you.",
-    note: "Visa update: if you apply for a Graduate visa from 1 January 2027 it lasts 18 months, not the 2 years in the guide. It stays 3 years after a PhD.",
-    price: "Free",
-  },
   {
     need: "I’m going back to work after a baby",
     title: "Returning to Work After Having a Baby",
@@ -68,14 +57,9 @@ const EbooksPage = () => (
               <h3>{e.need}</h3>
               <p><strong>{e.title}</strong></p>
               <p>{e.text}</p>
-              {e.note && <p className="small">{e.note}</p>}
               <div className="row">
                 <strong className="cost">{e.price}</strong>
-                {e.price === "Free" ? (
-                  <a href={FREE_GUIDE} className="btn">Read it free</a>
-                ) : (
-                  <Link to={`/sign-up?for=ebook&title=${encodeURIComponent(e.title)}`} className="btn">Order this eBook</Link>
-                )}
+                <Link to={`/sign-up?for=ebook&title=${encodeURIComponent(e.title)}`} className="btn">Order this eBook</Link>
               </div>
             </div>
           </article>

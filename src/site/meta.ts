@@ -64,7 +64,7 @@ export const pages: PageMeta[] = [
     path: "/ebooks",
     title: "Job search eBooks from £1.99 | LA121 Consultants",
     description:
-      "Short guides on using AI in your job search, finding work as an international student, returning after a baby and networking.",
+      "Short guides on using AI in your job search, returning to work after a baby, networking and starting a side hustle.",
     prerender: true,
   },
   {
