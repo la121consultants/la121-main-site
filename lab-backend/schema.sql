@@ -20,17 +20,20 @@ create index website_requests_unlisted_idx on public.website_requests (created_a
 alter table public.website_requests enable row level security;
 revoke all on public.website_requests from anon, authenticated;
 
-select cron.schedule(
-  'website-daily-signups',
-  '0 18 * * *',
-  $$
-  select net.http_post(
-    url := 'https://iklfateashawdziisnoa.supabase.co/functions/v1/website-daily-signups',
-    headers := '{"Content-Type": "application/json"}'::jsonb,
-    body := '{}'::jsonb
-  );
-  $$
-);
+-- For the daily scheduled task that emails new sign-ups: read them, then mark them once the email has gone.
+create function public.website_signups_to_send()
+returns table (id uuid, signed_up text, kind text, name text, email text, phone text, need text)
+language sql stable set search_path = '' as $$
+  select r.id, to_char(r.created_at at time zone 'Europe/London', 'Dy DD Mon, HH24:MI'), r.kind, r.name, r.email, r.phone, r.need
+  from public.website_requests r where r.listed_at is null order by r.created_at
+$$;
+create function public.website_signups_sent(ids uuid[]) returns bigint
+language sql set search_path = '' as $$
+  with done as (update public.website_requests set listed_at = now() where id = any(ids) and listed_at is null returning 1)
+  select count(*) from done
+$$;
+revoke all on function public.website_signups_to_send() from public, anon, authenticated;
+revoke all on function public.website_signups_sent(uuid[]) from public, anon, authenticated;
 
 -- The eBook files. Private: buyers get a link that lasts an hour from the website-ebooks function.
 insert into storage.buckets (id, name, public) values ('website-ebooks', 'website-ebooks', false);
