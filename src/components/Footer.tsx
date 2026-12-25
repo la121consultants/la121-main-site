@@ -16,7 +16,7 @@ const Footer = () => (
         <a href="https://tinyurl.com/la121channel">WhatsApp channel</a>
         <a href="https://linkedin.com/company/la121consultants">LinkedIn</a>
         <a href="https://instagram.com/la121consultants">Instagram</a>
-        <a href="https://tiktok.com/@la121consultants">TikTok</a>
+        <a href="https://www.tiktok.com/@la121.consultants">TikTok</a>
         <Link to="/about">About</Link>
         <Link to="/ebooks">eBooks</Link>
         <Link to="/jobs">Jobs</Link>
