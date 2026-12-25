@@ -293,15 +293,6 @@ const Services = () => {
           ))}
         </div>
 
-        <div className="max-w-3xl mx-auto mb-16">
-          <div className="rounded-2xl border border-secondary/20 bg-secondary/5 px-6 py-5 text-center">
-            <p className="text-lg font-semibold text-secondary">Feel secure with our satisfaction promise</p>
-            <p className="text-sm text-muted-foreground mt-2">
-              If you don’t feel more confident after your first review or coaching session, let us know within 7 days and we’ll redo the work or credit the amount toward another service—no hassle, no extra cost.
-            </p>
-          </div>
-        </div>
-
         <div className="max-w-4xl mx-auto text-center">
           <Dialog open={showAddOns} onOpenChange={setShowAddOns}>
             <DialogTrigger asChild>
