@@ -33,7 +33,7 @@ const EbookDownload = () => {
         {ebook ? (
           <>
             <h1>Thank you. Your eBook is downloading</h1>
-            <p className="lead">{ebook.title} will be in your downloads. We’re emailing you a link to it as well.</p>
+            <p className="lead">{ebook.title} will be in your downloads. Bookmark this page if you’d like to download it again later.</p>
             <a href={ebook.url} className="btn btn-big">Download it again</a>
             <Link to="/ebooks" className="link">Back to eBooks</Link>
           </>
