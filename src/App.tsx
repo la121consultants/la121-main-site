@@ -20,6 +20,7 @@ import { usePageTracking } from "./hooks/usePageTracking";
 // Loaded only when visited, so the public pages stay light.
 const About = lazy(() => import("./pages/About"));
 const WorkExperience = lazy(() => import("./pages/WorkExperience"));
+const EbookDownload = lazy(() => import("./pages/EbookDownload"));
 const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
@@ -73,6 +74,7 @@ const App = ({ router }: { router: (children: ReactNode) => ReactNode }) => (
               <Route path="/about" element={<About />} />
               <Route path="/work-experience" element={<WorkExperience />} />
               <Route path="/ebooks" element={<EbooksPage />} />
+              <Route path="/ebook-download" element={<EbookDownload />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />
               <Route path="/book-call" element={<BookCall />} />
               <Route path="/order-service" element={<Navigate to="/sign-up" replace />} />

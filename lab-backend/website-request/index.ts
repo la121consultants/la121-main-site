@@ -11,7 +11,6 @@ const labels: Record<string, string> = {
   support: "Personalised service sign-up",
   cv: "CV revamp request",
   website: "Website quote request",
-  ebook: "eBook order",
 };
 
 const cors = {

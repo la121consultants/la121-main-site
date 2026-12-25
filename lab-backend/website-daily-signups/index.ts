@@ -5,7 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const TO = "admin@la121consultants.co.uk";
 const FROM = "LA121 website <noreply@la121consultants.co.uk>";
-const labels: Record<string, string> = { support: "Personalised service", cv: "CV revamp", website: "Website quote", ebook: "eBook order" };
+const labels: Record<string, string> = { support: "Personalised service", cv: "CV revamp", website: "Website quote" };
 
 const esc = (text: string) =>
   text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
 import { Page } from "@/site/Page";
-import { CALENDLY, LAB } from "@/site/links";
+import { BuyEbook } from "@/site/BuyEbook";
+import { CALENDLY } from "@/site/links";
 import ai from "@/site/img/ebooks/ai.jpg";
 import networking from "@/site/img/ebooks/networking.jpg";
 import returning from "@/site/img/ebooks/returning.jpg";
 import sideHustle from "@/site/img/ebooks/side-hustle.jpg";
 
+// Prices are charged by lab-backend/website-ebooks. Change them in both places.
 const ebooks = [
   {
+    id: "returning",
     need: "I’m going back to work after a baby",
     title: "Returning to Work After Having a Baby",
     cover: returning,
@@ -15,6 +17,7 @@ const ebooks = [
     price: "£9.99",
   },
   {
+    id: "networking",
     need: "I don’t know anyone in my industry",
     title: "Networking: Unlocking Career Success",
     cover: networking,
@@ -22,6 +25,7 @@ const ebooks = [
     price: "£9.99",
   },
   {
+    id: "side-hustle",
     need: "I want to earn on the side",
     title: "Side Hustle Success Playbook",
     cover: sideHustle,
@@ -42,8 +46,8 @@ const EbooksPage = () => (
       <div className="stack">
         <h2>Smart Ways to Use AI to Land Your Next Job</h2>
         <p className="lead">Use AI to find the right jobs, write applications and prepare for interviews. With tips for admin, marketing, project management and finance.</p>
-        <p className="price"><b>£1.99</b>Download it straight away</p>
-        <a href={`${LAB}ebook`} className="btn btn-yellow">Buy for £1.99</a>
+        <p className="price"><b>£1.99</b>Downloads straight after you pay</p>
+        <BuyEbook id="ai" label="Buy and download" className="btn btn-yellow" />
       </div>
     </section>
 
@@ -51,7 +55,7 @@ const EbooksPage = () => (
       <h2>What’s your situation?</h2>
       <div className="ebooks">
         {ebooks.map((e) => (
-          <article key={e.title} className="ebook">
+          <article key={e.id} className="ebook">
             <img src={e.cover} alt={`Cover of ${e.title}`} width={440} height={600} loading="lazy" />
             <div className="stack">
               <h3>{e.need}</h3>
@@ -59,7 +63,7 @@ const EbooksPage = () => (
               <p>{e.text}</p>
               <div className="row">
                 <strong className="cost">{e.price}</strong>
-                <Link to={`/sign-up?for=ebook&title=${encodeURIComponent(e.title)}`} className="btn">Order this eBook</Link>
+                <BuyEbook id={e.id} label="Buy and download" />
               </div>
             </div>
           </article>

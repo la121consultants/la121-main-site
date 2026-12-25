@@ -1,17 +1,15 @@
 import { useRef, useState, type FormEvent } from "react";
 import { EMAIL, PRIVACY, REQUEST_URL } from "./links";
 
-export type RequestKind = "support" | "cv" | "website" | "ebook";
+export type RequestKind = "support" | "cv" | "website";
 
 interface Props {
   kind: RequestKind;
   question: string;
   button: string;
-  /** Fills in the last box to start with */
-  need?: string;
 }
 
-const RequestForm = ({ kind, question, button, need }: Props) => {
+const RequestForm = ({ kind, question, button }: Props) => {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const opened = useRef(Date.now());
@@ -78,7 +76,7 @@ const RequestForm = ({ kind, question, button, need }: Props) => {
       </label>
       <label>
         {question}
-        <textarea name="need" rows={4} defaultValue={need} maxLength={2000} required />
+        <textarea name="need" rows={4} maxLength={2000} required />
       </label>
       {/* Hidden from people. Bots fill it in and are ignored. */}
       <label className="hp" aria-hidden="true">

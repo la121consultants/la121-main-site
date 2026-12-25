@@ -1,7 +1,7 @@
 create table public.website_requests (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  kind text not null check (kind in ('support', 'cv', 'website', 'ebook')),
+  kind text not null check (kind in ('support', 'cv', 'website')),
   name text not null check (char_length(name) between 1 and 100),
   email text not null check (char_length(email) between 3 and 200),
   phone text check (char_length(phone) <= 30),
@@ -28,6 +28,22 @@ select cron.schedule(
     url := 'https://iklfateashawdziisnoa.supabase.co/functions/v1/website-daily-signups',
     headers := '{"Content-Type": "application/json"}'::jsonb,
     body := '{}'::jsonb
+  );
+  $$
+);
+
+-- The eBook files. Private: buyers get a link that lasts an hour from the website-ebooks function.
+insert into storage.buckets (id, name, public) values ('website-ebooks', 'website-ebooks', false);
+
+-- Buyers who closed the page before it loaded still get their eBook by email.
+select cron.schedule(
+  'website-ebook-emails',
+  '*/15 * * * *',
+  $$
+  select net.http_post(
+    url := 'https://iklfateashawdziisnoa.supabase.co/functions/v1/website-ebooks',
+    headers := '{"Content-Type": "application/json"}'::jsonb,
+    body := '{"action": "email"}'::jsonb
   );
   $$
 );
