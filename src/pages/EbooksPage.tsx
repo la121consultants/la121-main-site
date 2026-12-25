@@ -1,235 +1,96 @@
-import { useEffect, useState } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { supabase } from '@/integrations/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { toast } from 'sonner';
-import { BookOpen, Download, Loader2 } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { Page } from "@/site/Page";
+import { CALENDLY, LAB } from "@/site/links";
+import ai from "@/site/img/ebooks/ai.jpg";
+import international from "@/site/img/ebooks/international.jpg";
+import networking from "@/site/img/ebooks/networking.jpg";
+import returning from "@/site/img/ebooks/returning.jpg";
+import sideHustle from "@/site/img/ebooks/side-hustle.jpg";
 
-interface Ebook {
-  id: string;
-  title: string;
-  category: string | null;
-  description: string | null;
-  file_url: string;
-  cover_image: string | null;
-  price: number;
-  access_type: string;
-  stripe_price_id: string | null;
-}
+const FREE_GUIDE = "https://drive.google.com/file/d/1bdi2Iw6LJ4pi1v-gQZtQ0JwVoGws3V3m/view";
 
-const EbooksPage = () => {
-  const [ebooks, setEbooks] = useState<Ebook[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [purchasingId, setPurchasingId] = useState<string | null>(null);
+const ebooks = [
+  {
+    need: "I’m an international student",
+    title: "From Degree to Career",
+    cover: international,
+    text: "Ten ways to land a job in the UK after your degree, from a UK-style CV to finding employers who can sponsor you.",
+    note: "Visa update: if you apply for a Graduate visa from 1 January 2027 it lasts 18 months, not the 2 years in the guide. It stays 3 years after a PhD.",
+    price: "Free",
+  },
+  {
+    need: "I’m going back to work after a baby",
+    title: "Returning to Work After Having a Baby",
+    cover: returning,
+    text: "Rebuild your confidence, update your CV, explain your break at interview and settle back in.",
+    price: "£9.99",
+  },
+  {
+    need: "I don’t know anyone in my industry",
+    title: "Networking: Unlocking Career Success",
+    cover: networking,
+    text: "How to start conversations, use LinkedIn and stay in touch, with example messages and a goal sheet.",
+    price: "£9.99",
+  },
+  {
+    need: "I want to earn on the side",
+    title: "Side Hustle Success Playbook",
+    cover: sideHustle,
+    text: "Choose an idea that fits your skills and fit it around your job. Includes a workbook and a 30-day calendar.",
+    price: "£14.99",
+  },
+];
 
-  useEffect(() => {
-    const fetchEbooks = async () => {
-      const { data, error } = await supabase
-        .from('ebooks')
-        .select('*')
-        .eq('active', true)
-        .order('created_at', { ascending: false });
+const EbooksPage = () => (
+  <Page>
+    <section className="band orange top">
+      <h1 style={{ marginBottom: 16 }}>eBooks for your job search</h1>
+      <p className="lead">Short guides to read in your own time. Pick the one that fits where you are now.</p>
+    </section>
 
-      if (error) {
-        toast.error('Failed to load e-books');
-      } else {
-        setEbooks(data || []);
-      }
-      setLoading(false);
-    };
+    <section className="band navy ebook-main">
+      <img src={ai} alt="Cover of Smart Ways to Use AI to Land Your Next Job" width={440} height={660} />
+      <div className="stack">
+        <h2>Smart Ways to Use AI to Land Your Next Job</h2>
+        <p className="lead">Use AI to find the right jobs, write applications and prepare for interviews. With tips for admin, marketing, project management and finance.</p>
+        <p className="price"><b>£1.99</b>Download it straight away</p>
+        <a href={`${LAB}ebook`} className="btn btn-yellow">Buy for £1.99</a>
+      </div>
+    </section>
 
-    fetchEbooks();
-  }, []);
-
-  const handlePurchase = async (ebook: Ebook) => {
-    if (!ebook.stripe_price_id) {
-      toast.error('Payment not available for this e-book');
-      return;
-    }
-
-    setPurchasingId(ebook.id);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('create-ebook-checkout', {
-        body: { priceId: ebook.stripe_price_id },
-      });
-
-      if (error) throw error;
-
-      if (data?.url) {
-        window.open(data.url, '_blank');
-      }
-    } catch (error) {
-      console.error('Purchase error:', error);
-      toast.error('Failed to initiate purchase');
-    } finally {
-      setPurchasingId(null);
-    }
-  };
-
-  const handleDownload = (fileUrl: string, title: string) => {
-    window.open(fileUrl, '_blank');
-    toast.success(`Downloading ${title}`);
-  };
-
-  const freeEbooks = ebooks.filter((e) => e.access_type === 'free');
-  const paidEbooks = ebooks.filter((e) => e.access_type === 'paid');
-
-  return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      
-      <section className="pt-32 pb-16 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">E-Book Library</h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Download our comprehensive career development guides and resources
-            </p>
-          </div>
-
-          <Tabs defaultValue="all" className="w-full">
-            <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-8">
-              <TabsTrigger value="all">All E-Books</TabsTrigger>
-              <TabsTrigger value="free">Free</TabsTrigger>
-              <TabsTrigger value="paid">Premium</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="all" className="space-y-8">
-              {loading ? (
-                <div className="flex justify-center py-12">
-                  <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                </div>
-              ) : (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {ebooks.map((ebook) => (
-                    <Card key={ebook.id} className="flex flex-col">
-                      <CardHeader>
-                        <div className="flex items-start justify-between mb-2">
-                          <BookOpen className="w-8 h-8 text-primary" />
-                          <Badge variant={ebook.access_type === 'free' ? 'secondary' : 'default'}>
-                            {ebook.access_type === 'free' ? 'Free' : `£${ebook.price}`}
-                          </Badge>
-                        </div>
-                        <CardTitle>{ebook.title}</CardTitle>
-                        {ebook.category && (
-                          <CardDescription>{ebook.category}</CardDescription>
-                        )}
-                      </CardHeader>
-                      <CardContent className="flex-1">
-                        <p className="text-sm text-muted-foreground">{ebook.description}</p>
-                      </CardContent>
-                      <CardFooter>
-                        {ebook.access_type === 'free' ? (
-                          <Button
-                            className="w-full"
-                            onClick={() => handleDownload(ebook.file_url, ebook.title)}
-                          >
-                            <Download className="mr-2 h-4 w-4" />
-                            Download Free
-                          </Button>
-                        ) : (
-                          <Button
-                            className="w-full"
-                            onClick={() => handlePurchase(ebook)}
-                            disabled={purchasingId === ebook.id}
-                          >
-                            {purchasingId === ebook.id ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Processing...
-                              </>
-                            ) : (
-                              `Purchase for £${ebook.price}`
-                            )}
-                          </Button>
-                        )}
-                      </CardFooter>
-                    </Card>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-
-            <TabsContent value="free">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {freeEbooks.map((ebook) => (
-                  <Card key={ebook.id} className="flex flex-col">
-                    <CardHeader>
-                      <div className="flex items-start justify-between mb-2">
-                        <BookOpen className="w-8 h-8 text-primary" />
-                        <Badge variant="secondary">Free</Badge>
-                      </div>
-                      <CardTitle>{ebook.title}</CardTitle>
-                      {ebook.category && (
-                        <CardDescription>{ebook.category}</CardDescription>
-                      )}
-                    </CardHeader>
-                    <CardContent className="flex-1">
-                      <p className="text-sm text-muted-foreground">{ebook.description}</p>
-                    </CardContent>
-                    <CardFooter>
-                      <Button
-                        className="w-full"
-                        onClick={() => handleDownload(ebook.file_url, ebook.title)}
-                      >
-                        <Download className="mr-2 h-4 w-4" />
-                        Download Free
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                ))}
+    <section className="band">
+      <h2>What’s your situation?</h2>
+      <div className="ebooks">
+        {ebooks.map((e) => (
+          <article key={e.title} className="ebook">
+            <img src={e.cover} alt={`Cover of ${e.title}`} width={440} height={600} loading="lazy" />
+            <div className="stack">
+              <h3>{e.need}</h3>
+              <p><strong>{e.title}</strong></p>
+              <p>{e.text}</p>
+              {e.note && <p className="small">{e.note}</p>}
+              <div className="row">
+                <strong className="cost">{e.price}</strong>
+                {e.price === "Free" ? (
+                  <a href={FREE_GUIDE} className="btn">Read it free</a>
+                ) : (
+                  <Link to={`/sign-up?for=ebook&title=${encodeURIComponent(e.title)}`} className="btn">Order this eBook</Link>
+                )}
               </div>
-            </TabsContent>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-            <TabsContent value="paid">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {paidEbooks.map((ebook) => (
-                  <Card key={ebook.id} className="flex flex-col">
-                    <CardHeader>
-                      <div className="flex items-start justify-between mb-2">
-                        <BookOpen className="w-8 h-8 text-primary" />
-                        <Badge>£{ebook.price}</Badge>
-                      </div>
-                      <CardTitle>{ebook.title}</CardTitle>
-                      {ebook.category && (
-                        <CardDescription>{ebook.category}</CardDescription>
-                      )}
-                    </CardHeader>
-                    <CardContent className="flex-1">
-                      <p className="text-sm text-muted-foreground">{ebook.description}</p>
-                    </CardContent>
-                    <CardFooter>
-                      <Button
-                        className="w-full"
-                        onClick={() => handlePurchase(ebook)}
-                        disabled={purchasingId === ebook.id}
-                      >
-                        {purchasingId === ebook.id ? (
-                          <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Processing...
-                          </>
-                        ) : (
-                          `Purchase for £${ebook.price}`
-                        )}
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  );
-};
+    <section className="band peach row" style={{ justifyContent: "space-between", gap: "24px 72px" }}>
+      <div style={{ flex: "1 1 320px" }}>
+        <h2 style={{ marginBottom: 12 }}>Rather talk it through?</h2>
+        <p style={{ maxWidth: "38em" }}>Your first 30 minutes with a career consultant are free. After that it’s £50 an hour.</p>
+      </div>
+      <a href={CALENDLY} className="btn btn-big">Book a free consultation</a>
+    </section>
+  </Page>
+);
 
 export default EbooksPage;

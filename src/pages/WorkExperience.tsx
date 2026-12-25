@@ -10,8 +10,7 @@ import LA121LabBanner from "@/components/LA121LabBanner";
 import WorkExperienceProgrammeBanner from "@/components/WorkExperienceProgrammeBanner";
 import { Briefcase, Users, TrendingUp, Award } from "lucide-react";
 import { z } from "zod";
-import workExpCorine from "@/assets/work-exp-corine.jpg";
-import workExpTeresa from "@/assets/work-exp-teresa.png";
+import { Reviews } from "@/site/Reviews";
 
 // Input validation schema
 const leadFormSchema = z.object({
@@ -181,35 +180,9 @@ const WorkExperience = () => {
 
       <WorkExperienceProgrammeBanner />
 
-      {/* Success Stories / Reviews */}
-      <section className="py-20 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
-            Success Stories from Our Program
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Corine's Review */}
-            <div className="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <img
-                src={workExpCorine}
-                alt="Corine Chiyembekeza - Former Marketing Manager testimonial for LA121 Digital Marketing Work Experience Program"
-                className="w-full h-auto"
-                loading="lazy"
-              />
-            </div>
-            
-            {/* Teresa's Review */}
-            <div className="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <img
-                src={workExpTeresa}
-                alt="Teresa Waigwa - Marketing Manager testimonial for LA121 Digital Marketing Work Experience Program"
-                className="w-full h-auto"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="site">
+        <Reviews />
+      </div>
 
       {/* Lead Form Section */}
       <section className="py-20 px-4" id="apply">

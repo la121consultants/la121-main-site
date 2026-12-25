@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Page, Arrow } from "@/site/Page";
 import RequestForm from "@/site/RequestForm";
+import { Reviews } from "@/site/Reviews";
+import { VideoReview } from "@/site/VideoReview";
 import { articles } from "@/site/articles";
 import { CALENDLY, LAB } from "@/site/links";
 import blessing from "@/site/img/blessing.jpg";
-import corine from "@/site/img/corine.jpg";
-import teresa from "@/site/img/teresa.jpg";
 
 const CONSULT = { head: "Start with a consultation", cta: "Book my free 30 minutes", price: "Then £50 an hour", href: CALENDLY };
 
@@ -17,35 +17,6 @@ const choices = [
   { label: "I keep applying and hear nothing", text: "We’ll rework it so software can read it easily and it still sounds like you.", head: "Start with your CV", cta: "Revamp my CV", price: "£50", href: "/sign-up?for=cv" },
   { label: "I don’t have any experience", text: "Do real tasks from home in Administration, Digital Marketing or AI.", head: "Start with work experience", cta: "Try it free", price: "First module free", href: LAB },
 ];
-
-const stories = [
-  { name: "Corine Chiyembekeza", img: corine, role: "Marketing Assistant to Marketing Manager, 2025", text: "The supportive environment and hands-on experience helped me grow both professionally and personally." },
-  { name: "Teresa Waigwa", img: teresa, role: "Marketing Assistant to Marketing Manager, 2024–25", text: "It made it easy for me to manage my time, which helped me stay consistent without feeling overwhelmed." },
-];
-
-const BlessingVideo = () => {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <div className="video">
-      {playing ? (
-        <video src="/videos/blessing-review.mp4" controls autoPlay playsInline />
-      ) : (
-        <button type="button" onClick={() => setPlaying(true)}>
-          <img src={blessing} alt="Blessing talking to camera, holding a small microphone" width={482} height={820} loading="lazy" />
-          <span className="play">
-            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="20" fill="#ffd60a" />
-              <path d="M16 12l13 8-13 8z" fill="#12305f" />
-            </svg>
-            <span>
-              <strong>Watch Blessing’s story</strong>1 min 34 sec, with captions
-            </span>
-          </span>
-        </button>
-      )}
-    </div>
-  );
-};
 
 const Index = () => {
   const [picked, setPicked] = useState(0);
@@ -100,19 +71,16 @@ const Index = () => {
       </section>
 
       <section id="work" className="band navy cols" style={{ alignItems: "center" }}>
-        <BlessingVideo />
+        <VideoReview
+          src="/videos/blessing-review.mp4"
+          poster={blessing}
+          alt="Blessing talking to camera, holding a small microphone"
+          title="Watch Blessing’s story"
+          note="1 min 34 sec, with captions"
+        />
         <div className="stack" style={{ flex: "2 1 420px", gap: 24 }}>
           <h2>“This program changed my career path”</h2>
           <p className="lead">Every job asks for experience. Get it from home, around your life, and finish with a certificate and a professional reference.</p>
-          {stories.map((s) => (
-            <figure key={s.name} className="quote">
-              <img src={s.img} alt={s.name} width={72} height={72} loading="lazy" />
-              <div>
-                <blockquote>“{s.text}”</blockquote>
-                <figcaption><strong>{s.name}</strong>{s.role}</figcaption>
-              </div>
-            </figure>
-          ))}
           <div className="row">
             <a href={LAB} className="btn btn-orange">Try the first module free</a>
             <span>
@@ -121,6 +89,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <Reviews />
 
       <section id="advice" className="band cols">
         <div className="card orange">
@@ -135,7 +105,10 @@ const Index = () => {
               <li key={a.slug}><Link to={`/${a.slug}`}><span>{a.label}</span><Arrow /></Link></li>
             ))}
           </ul>
-          <Link to="/advice" className="link">See all advice</Link>
+          <div className="row">
+            <Link to="/advice" className="link">See all advice</Link>
+            <Link to="/ebooks" className="link">Browse our eBooks, from £1.99</Link>
+          </div>
         </div>
       </section>
 

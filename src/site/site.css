@@ -92,6 +92,23 @@
 .site .quote figcaption { font-size: 15px; color: var(--line); }
 .site .quote figcaption strong { display: block; color: #fff; }
 
+.site .reviews { display: flex; flex-wrap: wrap; gap: 32px 36px; margin-top: 28px; align-items: flex-start; }
+.site .review-video { flex: 1 1 240px; max-width: 320px; display: grid; gap: 14px; }
+.site .review-video figcaption strong { display: block; font-size: 19px; }
+.site .review-video blockquote { margin-top: 8px; }
+.site .review-words { flex: 2 1 340px; display: grid; gap: 28px; }
+.site .review-words .quote figcaption, .site .review-words .quote figcaption strong { color: inherit; }
+
+.site .ebook-main { display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: center; }
+.site .ebook-main img { width: 280px; height: auto; border-radius: 8px; }
+.site .ebook-main .stack { flex: 1 1 300px; min-width: 0; gap: 20px; }
+.site .ebooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px 64px; margin-top: 32px; }
+.site .ebook { display: flex; gap: 24px; align-items: flex-start; }
+.site .ebook img { width: 150px; height: auto; border-radius: 6px; flex: none; }
+.site .ebook .stack { gap: 10px; min-width: 0; }
+.site .ebook .row { margin-top: 6px; }
+.site .cost { font-size: 26px; line-height: 1.1; }
+
 .site .list li { border-top: 1px solid var(--line); }
 .site .list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
 .site .list a:hover span { text-decoration: underline; }
@@ -140,4 +157,6 @@
 
 @media (max-width: 600px) {
   .site .site-head nav { order: 3; width: 100%; justify-content: flex-start; }
+  .site .ebook { gap: 16px; }
+  .site .ebook img { width: 96px; }
 }
