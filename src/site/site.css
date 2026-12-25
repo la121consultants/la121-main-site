@@ -121,6 +121,9 @@
   border: 2px solid var(--navy); border-radius: 8px; padding: 12px 14px; min-height: 52px;
 }
 .site .form textarea { resize: vertical; }
+.site .form .tick { display: flex; align-items: center; gap: 10px; font-weight: 400; margin-top: -8px; }
+.site .form .tick input { width: 20px; height: 20px; margin: 0; flex: none; }
+.site .form input:disabled { opacity: .5; }
 .site .form .hp { position: absolute; left: -9999px; }
 .site .form [role="alert"] { font-weight: 600; color: #a3210f; }
 .site .small { font-size: 15px; }

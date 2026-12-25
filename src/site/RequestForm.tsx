@@ -11,6 +11,8 @@ interface Props {
 const RequestForm = ({ kind, question, button }: Props) => {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
+  const [noSite, setNoSite] = useState(false);
+  const forWebsite = kind === "website";
   const opened = useRef(Date.now());
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -21,16 +23,24 @@ const RequestForm = ({ kind, question, button }: Props) => {
       ? "Please add your name."
       : !/^\S+@\S+\.\S+$/.test(value("email"))
         ? "Please add a valid email so we can reply."
-        : !value("need")
-          ? "Please tell us what you need."
-          : "";
+        : forWebsite && !value("business")
+          ? "Please tell us what business you have."
+          : forWebsite && !noSite && !value("current")
+            ? "Please add your current website, or tick that you don’t have one yet."
+            : !value("need")
+              ? "Please tell us what you need."
+              : "";
     setError(problem);
     if (problem) return;
+
+    const need = forWebsite
+      ? `Business: ${value("business")}\nCurrent website: ${noSite ? "None yet" : value("current")}\n\nWhat they need:\n${value("need")}`
+      : value("need");
 
     setState("sending");
     try {
       await sendRequest(
-        { kind, name: value("name"), email: value("email"), phone: value("phone"), need: value("need"), company: value("company") },
+        { kind, name: value("name"), email: value("email"), phone: value("phone"), need, company: value("extra") },
         opened.current,
       );
       setState("sent");
@@ -62,14 +72,30 @@ const RequestForm = ({ kind, question, button }: Props) => {
         Your phone number (optional)
         <input name="phone" type="tel" autoComplete="tel" maxLength={30} />
       </label>
+      {forWebsite && (
+        <>
+          <label>
+            What business do you have?
+            <input name="business" type="text" placeholder="For example, a cleaning company in Essex" maxLength={200} required />
+          </label>
+          <label>
+            Your current website address
+            <input name="current" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" maxLength={300} disabled={noSite} />
+          </label>
+          <label className="tick">
+            <input name="nosite" type="checkbox" checked={noSite} onChange={(e) => setNoSite(e.target.checked)} />
+            I don’t have a website yet
+          </label>
+        </>
+      )}
       <label>
         {question}
         <textarea name="need" rows={4} maxLength={2000} required />
       </label>
       {/* Hidden from people. Bots fill it in and are ignored. */}
       <label className="hp" aria-hidden="true">
-        Company
-        <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+        Leave this empty
+        <input name="extra" type="text" tabIndex={-1} autoComplete="off" />
       </label>
       {error && <p role="alert">{error}</p>}
       <p className="small">

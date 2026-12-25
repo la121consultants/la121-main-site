@@ -15,14 +15,15 @@ const Websites = () => (
         <h2>Contact us for a quote</h2>
         <p className="lead">The final price depends on what you need. Tell us:</p>
         <ul className="dots">
-          <li>What the website is for</li>
+          <li>What business you have</li>
+          <li>Your current website, if you have one</li>
           <li>Roughly how many pages you need</li>
-          <li>Whether you already have a name, logo or web address</li>
+          <li>Whether you already have a name and logo</li>
           <li>When you’d like it ready</li>
         </ul>
       </div>
       <div style={{ flex: "1.3 1 340px" }}>
-        <RequestForm kind="website" question="What do you need?" button="Contact us for a quote" />
+        <RequestForm kind="website" question="What do you need the website to do?" button="Contact us for a quote" />
       </div>
     </section>
   </Page>
