@@ -1,11 +1,11 @@
 create table public.website_requests (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  kind text not null check (kind in ('support', 'cv', 'website')),
+  kind text not null check (kind in ('support', 'cv', 'website', 'work', 'partner')),
   name text not null check (char_length(name) between 1 and 100),
   email text not null check (char_length(email) between 3 and 200),
   phone text check (char_length(phone) <= 30),
-  need text not null check (char_length(need) between 1 and 2000),
+  need text not null check (char_length(need) between 1 and 4000),
   page text check (char_length(page) <= 200),
   emailed_at timestamptz,
   listed_at timestamptz

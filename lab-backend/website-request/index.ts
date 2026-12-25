@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-// Receives the sign-up, CV and website quote forms from la121consultants.co.uk.
+// Receives the sign-up, CV, website quote, work experience and partnership forms from la121consultants.co.uk.
 // Saves the request first, then emails it, so nothing is lost if the email fails.
 
 const TO = "admin@la121consultants.co.uk";
@@ -11,6 +11,8 @@ const labels: Record<string, string> = {
   support: "Personalised service sign-up",
   cv: "CV revamp request",
   website: "Website quote request",
+  work: "Work experience application",
+  partner: "Partnership enquiry",
 };
 
 const cors = {
@@ -41,7 +43,7 @@ Deno.serve(async (req: Request) => {
     name: oneLine(clean(input.name, 100)),
     email: clean(input.email, 200),
     phone: oneLine(clean(input.phone, 30)) || null,
-    need: clean(input.need, 2000),
+    need: clean(input.need, 4000),
     page: clean(input.page, 200) || null,
   };
   if (!Object.hasOwn(labels, row.kind) || !row.name || !row.need || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(row.email))

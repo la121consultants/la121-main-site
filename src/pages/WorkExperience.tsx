@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,6 +11,7 @@ import WorkExperienceProgrammeBanner from "@/components/WorkExperienceProgrammeB
 import { Briefcase, Users, TrendingUp, Award } from "lucide-react";
 import { z } from "zod";
 import { Reviews } from "@/site/Reviews";
+import { sendRequest } from "@/site/sendRequest";
 
 // Input validation schema
 const leadFormSchema = z.object({
@@ -35,6 +36,7 @@ const leadFormSchema = z.object({
 
 const WorkExperience = () => {
   const { toast } = useToast();
+  const opened = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -65,18 +67,8 @@ const WorkExperience = () => {
     setIsSubmitting(true);
 
     try {
-      // Encode data for email
-      const subject = encodeURIComponent("Work Experience Program - New Lead");
-      const body = encodeURIComponent(
-        `Name: ${validation.data.name}\n` +
-        `Email: ${validation.data.email}\n` +
-        `Phone: ${validation.data.phone}\n\n` +
-        `Message:\n${validation.data.message}`
-      );
-      
-      // Send to both email addresses
-      const mailtoLink = `mailto:admin@la121consultants.co.uk,la121consultants@gmail.com?subject=${subject}&body=${body}`;
-      window.location.href = mailtoLink;
+      const { name, email, phone, message } = validation.data;
+      await sendRequest({ kind: "work", name, email, phone, need: message }, opened.current);
 
       toast({
         title: "Application Submitted!",
@@ -88,7 +80,7 @@ const WorkExperience = () => {
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to submit application. Please try again.",
+        description: "That didn’t send. Please try again, or email admin@la121consultants.co.uk.",
         variant: "destructive",
       });
     } finally {

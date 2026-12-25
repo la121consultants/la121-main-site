@@ -1,7 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
-import { EMAIL, PRIVACY, REQUEST_URL } from "./links";
-
-export type RequestKind = "support" | "cv" | "website";
+import { EMAIL, PRIVACY } from "./links";
+import { sendRequest, type RequestKind } from "./sendRequest";
 
 interface Props {
   kind: RequestKind;
@@ -30,21 +29,10 @@ const RequestForm = ({ kind, question, button }: Props) => {
 
     setState("sending");
     try {
-      const res = await fetch(REQUEST_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          kind,
-          name: value("name"),
-          email: value("email"),
-          phone: value("phone"),
-          need: value("need"),
-          company: value("company"),
-          page: window.location.pathname,
-          seconds: Math.round((Date.now() - opened.current) / 1000),
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      await sendRequest(
+        { kind, name: value("name"), email: value("email"), phone: value("phone"), need: value("need"), company: value("company") },
+        opened.current,
+      );
       setState("sent");
     } catch {
       setState("idle");

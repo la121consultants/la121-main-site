@@ -1,8 +1,8 @@
 # Website sign-ups and eBooks
 
-The sign-up, CV and website quote forms, and the eBook shop, use the "LA121 Skill Sim" Supabase project
+The sign-up, CV, website quote, work experience and partnership forms, and the eBook shop, use the "LA121 Skill Sim" Supabase project
 (`iklfateashawdziisnoa`), because that project already sends email and takes payments for LA121.
-The older pages (jobs, partnerships, admin) still use the project in `supabase/`.
+The jobs and admin pages still use the project in `supabase/`.
 
 - `schema.sql`: the `website_requests` table, the private eBook storage and the schedules
 - `website-request`: saves a form and emails admin@la121consultants.co.uk straight away

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { useRef, useState } from 'react';
+import { sendRequest } from '@/site/sendRequest';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -41,6 +41,7 @@ const jobBoardOptions = [
 ];
 
 const PartnershipForm = () => {
+  const opened = useRef(Date.now());
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
@@ -89,33 +90,10 @@ const PartnershipForm = () => {
     setLoading(true);
 
     try {
-      const { data: existingProfile } = await supabase
-        .from('profiles')
-        .select('id')
-        .eq('email', formData.email)
-        .maybeSingle();
-
-      let profileId = existingProfile?.id;
-
-      if (!profileId) {
-        const { data: newProfile, error: profileError } = await supabase
-          .from('profiles')
-          .insert({
-            full_name: formData.fullName,
-            email: formData.email,
-            phone: formData.phone,
-            linkedin_url: formData.linkedinUrl,
-            how_found_us: formData.howFoundUs,
-          })
-          .select()
-          .single();
-
-        if (profileError) throw profileError;
-        profileId = newProfile.id;
-      }
-
       const partnershipDetails = `
 Company: ${formData.companyName}
+LinkedIn: ${formData.linkedinUrl || 'Not given'}
+How they found us: ${formData.howFoundUs || 'Not given'}
 Partnership Tier: ${formData.partnershipTier}
 Number of Users: ${formData.userCount || 'N/A'}
 Services Interested In: ${formData.selectedServices.join(', ') || 'None selected'}
@@ -126,32 +104,10 @@ Additional Notes:
 ${formData.partnershipInterest}
       `.trim();
 
-      const { error: submissionError } = await supabase.from('form_submissions').insert({
-        profile_id: profileId,
-        form_type: 'partnership',
-        service_selected: `${formData.partnershipTier} - ${formData.userCount || 'Pay Per Candidate'}`,
-        additional_notes: partnershipDetails,
-        status: 'new',
-      });
-
-      if (submissionError) throw submissionError;
-
-      // Send email notification
-      try {
-        await supabase.functions.invoke("send-partnership-email", {
-          body: {
-            fullName: formData.fullName,
-            email: formData.email,
-            companyName: formData.companyName,
-            partnershipTier: formData.partnershipTier,
-            selectedServices: formData.selectedServices,
-            additionalInfo: formData.partnershipInterest,
-          },
-        });
-      } catch (emailError) {
-        console.error("Email notification failed:", emailError);
-        // Don't fail the whole submission if email fails
-      }
+      await sendRequest(
+        { kind: 'partner', name: formData.fullName, email: formData.email, phone: formData.phone, need: partnershipDetails },
+        opened.current,
+      );
 
       toast.success('Partnership inquiry submitted!', {
         description: 'We will review your proposal and get back to you soon.',
@@ -171,9 +127,9 @@ ${formData.partnershipInterest}
         selectedJobBoardOptions: [],
         partnershipInterest: '',
       });
-    } catch (error: any) {
-      toast.error('Submission failed', {
-        description: error.message,
+    } catch {
+      toast.error('That didn’t send', {
+        description: 'Please try again, or email admin@la121consultants.co.uk.',
       });
     } finally {
       setLoading(false);
