@@ -52,7 +52,20 @@ const stripe = async <T>(path: string, params?: Record<string, string>): Promise
 const returnTo = (origin: string | null) =>
   origin && /^https:\/\/((www\.)?la121consultants\.co\.uk|la121-launchpad-[a-z0-9-]+\.vercel\.app)$/.test(origin) ? origin : SITE;
 
+/** A private link to the file. Fails if the file isn't in storage. */
+const fileLink = async (id: string) => {
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
+  const { data, error } = await db.storage
+    .from("website-ebooks")
+    .createSignedUrl(`${id}.pdf`, LINK_SECONDS, { download: `${ebooks[id].title.replace(/:/g, "")}.pdf` });
+  if (error) throw new Error(`Storage, ${id}.pdf: ${error.message}`);
+  return data.signedUrl;
+};
+
 const buy = async (id: string, origin: string) => {
+  await fileLink(id); // never take money for a file we can't send
   const { title, pence } = ebooks[id];
   const session = await stripe<Session>("checkout/sessions", {
     mode: "payment",
@@ -109,16 +122,8 @@ const download = async (sessionId: string) => {
   if (!session || !paid(session)) return json({ error: "Payment not found" }, 402);
 
   const id = session.metadata!.website_ebook;
-  const { title } = ebooks[id];
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
-    auth: { persistSession: false },
-  });
-  const { data, error } = await db.storage
-    .from("website-ebooks")
-    .createSignedUrl(`${id}.pdf`, LINK_SECONDS, { download: `${title.replace(/:/g, "")}.pdf` });
   await tryEmail(session);
-  if (error) throw new Error(`Storage: ${error.message}`);
-  return json({ title, url: data.signedUrl });
+  return json({ title: ebooks[id].title, url: await fileLink(id) });
 };
 
 const emailMissed = async () => {

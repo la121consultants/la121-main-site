@@ -2,7 +2,6 @@ import { Page } from "@/site/Page";
 import { BuyEbook } from "@/site/BuyEbook";
 import { CALENDLY } from "@/site/links";
 import ai from "@/site/img/ebooks/ai.jpg";
-import networking from "@/site/img/ebooks/networking.jpg";
 import returning from "@/site/img/ebooks/returning.jpg";
 import sideHustle from "@/site/img/ebooks/side-hustle.jpg";
 
@@ -14,14 +13,6 @@ const ebooks = [
     title: "Returning to Work After Having a Baby",
     cover: returning,
     text: "Rebuild your confidence, update your CV, explain your break at interview and settle back in.",
-    price: "£9.99",
-  },
-  {
-    id: "networking",
-    need: "I don’t know anyone in my industry",
-    title: "Networking: Unlocking Career Success",
-    cover: networking,
-    text: "How to start conversations, use LinkedIn and stay in touch, with example messages and a goal sheet.",
     price: "£9.99",
   },
   {
